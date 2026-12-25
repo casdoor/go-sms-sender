@@ -25,6 +25,7 @@ We support the following SMS providers, welcome to contribute.
 - [Huyi](https://www.ihuyi.com/)
 - [Netgsm](https://www.netgsm.com.tr/)
 - [Oson Sms](https://osonsms.com/)
+- [Faraz SMS](https://docs.farazsms.com)
 
 ## Installation
 
@@ -184,6 +185,36 @@ func main() {
 	params := map[string]string{}
 	params["code"] = "123456"
 	phoneNumer := "+992123456789"
+	err = client.SendMessage(params, phoneNumer)
+	if err != nil {
+		panic(err)
+	}
+}
+```
+
+### Faraz SMS
+
+- accessId: optional, used as the API key when accessKey is empty
+- accessKey: is `Api-Key`
+- sign: is the sender line number
+- template: is the pattern code. Leave it empty to send a simple SMS
+
+Get the API key, line number, and pattern code from the [Faraz SMS panel](https://docs.farazsms.com). Recipient numbers are sent in `09xxxxxxxxx` form.
+
+```go
+package main
+
+import "github.com/casdoor/go-sms-sender"
+
+func main() {
+	client, err := go_sms_sender.NewSmsClient(go_sms_sender.FarazSms, "", "API_KEY", "LINE_NUMBER", "PATTERN_CODE")
+	if err != nil {
+		panic(err)
+	}
+
+	params := map[string]string{}
+	params["code"] = "123456"
+	phoneNumer := "09121234567"
 	err = client.SendMessage(params, phoneNumer)
 	if err != nil {
 		panic(err)

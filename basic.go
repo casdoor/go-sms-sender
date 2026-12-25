@@ -36,6 +36,7 @@ const (
 	Netgsm       = "Netgsm SMS"
 	OsonSms      = "OSON SMS"
 	UniSms       = "Uni SMS"
+	FarazSms     = "Faraz SMS"
 )
 
 type SmsClient interface {
@@ -82,6 +83,12 @@ func NewSmsClient(provider string, accessId string, accessKey string, sign strin
 		return GetOsonClient(accessId, accessKey, sign, template)
 	case UniSms:
 		return GetUnismsClient(accessId, accessKey, sign, template)
+	case FarazSms:
+		apiKey := accessKey
+		if apiKey == "" {
+			apiKey = accessId
+		}
+		return GetFarazSmsClient(apiKey, sign, template, other)
 	default:
 		return nil, fmt.Errorf("unsupported provider: %s", provider)
 	}
