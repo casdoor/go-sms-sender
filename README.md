@@ -25,6 +25,7 @@ We support the following SMS providers, welcome to contribute.
 - [Huyi](https://www.ihuyi.com/)
 - [Netgsm](https://www.netgsm.com.tr/)
 - [Oson Sms](https://osonsms.com/)
+- [WAYVZ](https://api.wayvzgroup.com/docs)
 
 ## Installation
 
@@ -191,6 +192,35 @@ func main() {
 }
 ```
 
+
+### WAYVZ
+
+- accessId: not needed (used as the sender ID when sign is empty)
+- accessKey: is the WAYVZ API key. Keys that start with `sk_test_` use the sandbox: nothing is delivered or charged
+- sign: is the sender ID shown to recipients
+- template: is the message text, with `%s` or `{code}` where the code goes. When empty, `Your verification code is %s` is used
+- other: optional, `other[0]` overrides the API base URL (default `https://api.wayvzgroup.com`)
+
+```go
+package main
+
+import "github.com/casdoor/go-sms-sender"
+
+func main() {
+	client, err := go_sms_sender.NewSmsClient(go_sms_sender.Wayvz, "", "sk_live_xxx", "MyBrand", "Your code is %s")
+	if err != nil {
+		panic(err)
+	}
+
+	params := map[string]string{}
+	params["code"] = "123456"
+	phoneNumer := "+971501234567"
+	err = client.SendMessage(params, phoneNumer)
+	if err != nil {
+		panic(err)
+	}
+}
+```
 
 ### Running Tests
 
